@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Granja Oliva Zamora</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="app" class="container py-5">
+        <header class="text-center mb-5">
+            <h1 class="display-5 fw-bold text-success"> GRANJA</h1>
+            <p class="text-muted">Gestión de Datos de la granja</p>
+        </header>
+<center>
+        <div class="row mb-2 shadow-sm p-2 bg-white ">
+            <div class="col-md-4 mb-3">
+                <label class="form-label fw-bold">Buscar Cultivo:</label>
+                <input type="text" v-model="buscar" class="form-control" placeholder="Nombre...">
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="form-label fw-bold">Estado:</label>
+                <select v-model="estadoFiltro" class="form-select">
+                    <option value="todos">Todos los niveles</option>
+                    <option value="critico">Atención Crítica (< 50%)</option>
+                    <option value="saludable">Saludable (>= 50%)</option>
+                </select>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="form-label fw-bold">Orden:</label>
+                <button @click="cambiarOrden" class="btn btn-outline-success w-100">
+                    Salud {{ ordenAsc ? 'De mayor a menor' : 'De menor a mayor' }}
+                </button>
+            </div>
+        </div>
+</center>
+        <div class="row">
+            <div class="col-lg-4 col-md-6 mb-4" v-for="planta in plantasFiltradas" :key="planta.id">
+                <div class="card h-100 shadow-sm border-0 position-relative">
+
+                    <!--utilice un checkboox es algo que no hemos visto pero busque en inernet, en vez de un boton de ir uno por uno con el checkboc lo que hace es una casilla para palomear y lo manda a seleccionados para que al momento de imprimir se envie solo los que se seleccionan -->
+
+                    <div class="position-absolute top-0 end-0 p-3">
+                        <input type="checkbox" :value="planta" v-model="seleccionados" class="form-check-input border-success" >
+                    </div>
+
+                    <div class="text-center p-3 bg-light rounded-top">
+                        <img :src="planta.imagen" :alt="planta.nombre" class="img-fluid" style="height: 150px; object-fit: contain;">
+                    </div>
+                    
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h5 class="card-title fw-bold mb-0">{{ planta.nombre }}</h5>
+                            <span class="badge bg-secondary">{{ planta.posicion }}</span>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between mb-1">
+                            <span>Nivel de Salud:</span>
+                            <span :class="planta.salud < 50 ? 'text-danger fw-bold' : 'text-success fw-bold'">
+                                {{ planta.salud }}%
+                            </span>
+                        </div>
+                        
+                        <div class="progress">
+                            <div class="progress-bar progress-bar-striped progress-bar-animated" 
+                                 :class="planta.salud < 50 ? 'bg-danger' : 'bg-success'"
+                                 :style="{ width: planta.salud + '%' }">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div><center>
+                <button @click="prepararImpresion" class="btn btn-success w-10 fw-bold shadow-sm" :disabled="seleccionados.length === 0">
+                     Generar PDF ({{ seleccionados.length }})
+                </button>
+            </div>
+            </center>
+        
+        <div v-if="plantasFiltradas.length === 0" class="text-center mt-5">
+            <h3 class="text-muted">No se encontraron cultivos.</h3>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

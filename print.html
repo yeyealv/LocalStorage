@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Reporte</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+<body onload="window.print()">
+    <div id="app" class="container mt-5">
+       <center> <h1>PLANTAS SELECCIONADAS</h1></center>
+       <center> <h3>YENDIEL DE JESUS</h3></center>
+
+        
+        <table class="table table-bordered mt-4">
+            <thead class="table-light">
+                <tr>
+                    <th>Descripción del Cultivo</th>
+                    <th>Estado de Salud</th>
+                </tr>
+            </thead>
+            <tbody id="tabla-print">
+                </tbody>
+        </table>
+    </div>
+
+    <script>
+        const datos = JSON.parse(localStorage.getItem('cultivosReporte'));
+        const tabla = document.getElementById('tabla-print');
+
+        if (datos && datos.length > 0) {
+            datos.forEach(item => {
+                tabla.innerHTML += `
+                    <tr>
+                        <td><strong>${item.nombre}</strong> <br> <small class="text-muted">${item.posicion}</small></td>
+                        <td>${item.salud}% de vitalidad</td>
+                    </tr>`;
+            });
+        } 
+    </script>
+</body>
+</html>
